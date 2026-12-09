@@ -120,7 +120,7 @@ function AdminDashboard() {
       <main className="grid min-h-screen place-items-center bg-[#f4f6fa] px-4 py-10">
         <section className="w-full max-w-md rounded-3xl border border-slate-200 bg-white p-7 shadow-xl shadow-slate-900/5 sm:p-9">
           <a href="/" className="mb-8 flex justify-center" aria-label="Voltar ao site">
-            <img src="/images/logo-imoveis-de-boa.svg" alt="Imóveis de Boa" className="h-14 max-w-[220px] object-contain" />
+            <img src="/images/site-model-logo.jpg" alt="Imóveis de Boa" className="h-14 max-w-[220px] object-contain" />
           </a>
           <div className="mb-6 text-center">
             <span className="mx-auto grid h-12 w-12 place-items-center rounded-2xl bg-[#f7f1e5] text-[#a77b25]"><ShieldCheck size={23} /></span>
@@ -172,7 +172,7 @@ function DashboardContent({ adminEmail, onLogout }: { adminEmail: string; onLogo
         <aside className={`fixed inset-y-0 left-0 z-40 flex w-72 flex-col bg-[#101d35] text-white transition-transform lg:static lg:translate-x-0 ${mobileMenu ? "translate-x-0" : "-translate-x-full"}`}>
           <div className="flex h-24 items-center justify-between border-b border-white/10 px-7">
             <a href="/" aria-label="Ir para o site" className="block rounded-md bg-white/5 p-2">
-              <img src="/images/logo-imoveis-de-boa.svg" alt="Imóveis de Boa" className="h-12 w-40 object-contain" />
+              <img src="/images/site-model-logo.jpg" alt="Imóveis de Boa" className="h-12 w-40 object-contain" />
             </a>
             <button className="rounded-lg p-2 text-white/70 hover:bg-white/10 lg:hidden" onClick={() => setMobileMenu(false)} aria-label="Fechar menu"><X size={20} /></button>
           </div>

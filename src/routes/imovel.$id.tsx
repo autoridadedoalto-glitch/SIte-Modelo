@@ -117,7 +117,7 @@ function PropertyDetailPage() {
     <main className="property-detail-page">
       <header className="property-detail-topbar">
         <Link to="/" className="property-detail-brand" aria-label="Imóveis de Boa - página inicial">
-          <img src="/images/logo-imoveis-de-boa.svg" alt="Imóveis de Boa" />
+          <img src="/images/site-model-logo.jpg" alt="Imóveis de Boa" />
         </Link>
         <Link to="/" className="property-back-link"><ArrowLeft /> Voltar aos resultados</Link>
       </header>
