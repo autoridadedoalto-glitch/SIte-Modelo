@@ -944,7 +944,7 @@ export function LandingPage() {
     <main className="home-search-page">
       <section className="home-search-content" aria-label="Busca de imóveis">
         <a className="home-search-logo-link" href="/" aria-label="Voltar para a página inicial de busca">
-          <img className="home-search-logo" src="/images/logo%20modelo.png" alt="Imóveis de Boa" width={745} height={394} />
+          <img className="home-search-logo" src="/images/logo%20modelo.png?v=2" alt="Imóveis de Boa" width={745} height={394} />
         </a>
         <form className="home-search-form" onSubmit={handleSearch}>
           <div className="home-search-fields">
