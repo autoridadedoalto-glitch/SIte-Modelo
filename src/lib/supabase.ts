@@ -1,10 +1,16 @@
 import { createClient } from "@supabase/supabase-js";
 
-// A URL e a chave publishable são configurações públicas do projeto.
-// A segurança dos dados é garantida pelas políticas RLS configuradas no Supabase.
-// Nunca coloque uma chave service_role ou secret neste arquivo.
-const supabaseUrl = "https://opcziqylwswntpsowjsm.supabase.co";
-const supabasePublishableKey = "sb_publishable_fX5tcFmyXPH-3BtcvgrT0Q_pIhE9EcK";
+// As credenciais são configuradas exclusivamente no ambiente do Site Modelo.
+// Configure VITE_SUPABASE_URL e VITE_SUPABASE_PUBLISHABLE_KEY no novo projeto.
+// Não reutilize as credenciais do Imóveis de Boa nem use service_role no frontend.
+const supabaseUrl = import.meta.env.VITE_SUPABASE_URL;
+const supabasePublishableKey = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY;
+
+if (!supabaseUrl || !supabasePublishableKey) {
+  throw new Error(
+    "Configure VITE_SUPABASE_URL e VITE_SUPABASE_PUBLISHABLE_KEY para o Site Modelo.",
+  );
+}
 
 export const supabase = createClient(supabaseUrl, supabasePublishableKey, {
   auth: {
