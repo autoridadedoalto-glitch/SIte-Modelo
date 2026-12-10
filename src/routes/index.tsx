@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState, type FormEvent } from "react";
 import { supabase } from "@/lib/supabase";
+import { getPropertyPhotoUrl } from "@/lib/property-photo-url";
 import { trackSiteVisit } from "@/lib/site-analytics";
 import { createFileRoute } from "@tanstack/react-router";
 import { Bath, BedDouble, CarFront, DoorOpen, MapPin, Maximize2, Search } from "lucide-react";
@@ -908,7 +909,7 @@ export function LandingPage() {
       );
       const imagePath = photos[0]?.storage_path;
       const image = imagePath
-        ? supabase.storage.from("property-images").getPublicUrl(imagePath).data.publicUrl
+        ? getPropertyPhotoUrl(imagePath)
         : "";
       return {
         id: item.id,
