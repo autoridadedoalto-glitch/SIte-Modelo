@@ -3,6 +3,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowLeft, Bath, BedDouble, CarFront, ChevronLeft, ChevronRight, DoorOpen, MapPin, Maximize2 } from "lucide-react";
 
 import { supabase } from "@/lib/supabase";
+import { getPropertyPhotoUrl } from "@/lib/property-photo-url";
 import { trackSiteVisit } from "@/lib/site-analytics";
 
 export const Route = createFileRoute("/imovel/$id")({
@@ -39,7 +40,7 @@ function PropertyDetailPage() {
         } catch { /* analytics must not block the property page */ }
         const photos = [...(data.property_photos || [])].sort((a:any,b:any) =>
           Number(b.is_cover) - Number(a.is_cover) || Number(a.display_order) - Number(b.display_order)
-        ).map((photo:any) => supabase.storage.from("property-images").getPublicUrl(photo.storage_path).data.publicUrl).filter(Boolean);
+        ).map((photo:any) => getPropertyPhotoUrl(photo.storage_path)).filter(Boolean);
         setRealPhotos(photos);
         const cityRelation = Array.isArray(data.cities) ? data.cities[0] : data.cities;
         const neighborhoodRelation = Array.isArray(data.neighborhoods) ? data.neighborhoods[0] : data.neighborhoods;
@@ -72,7 +73,7 @@ function PropertyDetailPage() {
             Number(b.is_cover) - Number(a.is_cover) || Number(a.display_order) - Number(b.display_order)
           )[0];
           const image = cover?.storage_path
-            ? supabase.storage.from("property-images").getPublicUrl(cover.storage_path).data.publicUrl
+            ? getPropertyPhotoUrl(cover.storage_path)
             : "";
           return {
             id: item.id, title: item.title, type: item.property_type,
